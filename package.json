@@ -1,0 +1,9 @@
+{
+  "name": "mosshollow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "typecheck": "tsc --noEmit", "check-models": "node scripts/town_tex_check.mjs" },
+  "dependencies": { "postprocessing": "^6.36.4", "three": "^0.169.0" },
+  "devDependencies": { "@types/node": "^26.6.6", "@types/three": "^0.169.0", "typescript": "~5.6.3" }
+}

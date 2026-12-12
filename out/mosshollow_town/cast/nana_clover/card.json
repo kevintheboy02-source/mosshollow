@@ -1,0 +1,43 @@
+{
+  "slug": "nana_clover",
+  "name": "Nana Clover",
+  "species": "European badger",
+  "role": "Baker",
+  "district": "Log Row",
+  "tier": "SUPPORT",
+  "heightRelativeToWillow": 0.95,
+  "silhouette": "Wide and low, with small round ears, a short muzzle, rounded shoulders and a bow peeking out behind the flour-dusted apron.",
+  "personality": "She gives away the first warm loaf and calls it quality control.",
+  "voiceLetter": "A",
+  "proportions": {
+    "bodyWidthToHeight": 0.65,
+    "headWidthToHeight": 0.46,
+    "headHeightToHeight": 0.36,
+    "legHeightToHeight": 0.2
+  },
+  "speciesParts": {
+    "ears": "Small, widely spaced round ears",
+    "muzzle": "Short tapered snout, broad through the cheeks",
+    "tail": "Short brush tucked behind the apron",
+    "markings": "Charcoal cheek stripes framing a pale crown and muzzle"
+  },
+  "wardrobe": "Flour-dusted apron with low pockets and an off-center tied bow.",
+  "accent": "#C47589",
+  "palette": {
+    "Slate coat": "#545057",
+    "Oat face": "#DDCDB4",
+    "Charcoal stripes": "#2E2830",
+    "Rose pink apron": "#C47589",
+    "Ash handles": "#987052"
+  },
+  "props": [
+    {
+      "name": "Rolling pin",
+      "description": "Hand-held in the silhouette. Rounded barrel with two short turned handles."
+    },
+    {
+      "name": "Bread peel",
+      "description": "Bakery set prop with a long ash handle and broad flat shovel head."
+    }
+  ]
+}

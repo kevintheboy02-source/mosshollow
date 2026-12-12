@@ -1,0 +1,66 @@
+{
+ "batch": "batch5",
+ "px": [
+  2394,
+  760
+ ],
+ "orthoWidth": 10.534440040588379,
+ "members": [
+  {
+   "slug": "willow",
+   "title": "Willow",
+   "subtitle": "Otter · reference",
+   "u": 0.09396224823040333,
+   "height": 1.866,
+   "rel": 1.0
+  },
+  {
+   "slug": "juniper",
+   "title": "Juniper",
+   "subtitle": "Mole · tunnel digger",
+   "u": 0.23832924313026038,
+   "height": 1.306,
+   "rel": 0.7
+  },
+  {
+   "slug": "umber",
+   "title": "Umber",
+   "subtitle": "Bat · night watch",
+   "u": 0.3543516889035023,
+   "height": 1.119,
+   "rel": 0.6
+  },
+  {
+   "slug": "wick",
+   "title": "Wick",
+   "subtitle": "Newt · candle-maker apprentice",
+   "u": 0.4646490913788963,
+   "height": 1.213,
+   "rel": 0.65
+  },
+  {
+   "slug": "xyla",
+   "title": "Xyla",
+   "subtitle": "Dragonfly · racer",
+   "u": 0.5900710145474976,
+   "height": 0.933,
+   "rel": 0.5
+  },
+  {
+   "slug": "yarrow",
+   "title": "Yarrow",
+   "subtitle": "Deer · herbalist and healer",
+   "u": 0.7321899914481602,
+   "height": 2.985,
+   "rel": 1.6
+  },
+  {
+   "slug": "zinnia",
+   "title": "Mayor Zinnia",
+   "subtitle": "Goose · mayor",
+   "u": 0.8967833742759137,
+   "height": 2.799,
+   "rel": 1.5
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+BARNABY: LOOK BRIEF FOR CHATGPT
+Written 2026-12-08 by Claude. This is a description only: no code from me.
+You already know the MossHollow cast style. Build him in that style, the
+same way you built Nana Clover v2, which the user approved.
+
+======================================================================
+0. PASTE THIS TO START
+======================================================================
+The next MossHollow town character is Barnaby, the beaver boat-builder.
+1. Re-read STYLE_mosshollow_cast_for_chatgpt.txt.
+2. Look at:
+   - out/mosshollow_town/style_ref/GOOD_original_four_turnarounds.png
+   (The rejected beaver images were deleted. Section 6 describes what
+   went wrong.)
+3. Build him from the description below.
+4. Make his look previews on the same path as Nana, in
+   out/mosshollow_town/cast/barnaby/v2/:
+   - four-view turnaround
+   - shared-scale lineup with Willow
+   - 120 px silhouette row with the original four
+5. Answer the eight self-checks, add one LOG.md line, and STOP for the
+   user's approval. Do not rig, bake or export.
+
+======================================================================
+1. WHO HE IS
+======================================================================
+Barnaby is the boat-builder at the Reed Docks. He is broad, warm, slow
+to hurry and very proud of his work. He talks to each new boat while he
+fits its planks, so he will know what name suits it.
+- Mood: a big gentle craftsman, a friendly uncle. Never a grumpy
+  labourer, never a cartoon buck-toothed joke.
+- Height: 1.10 x Willow, about 2.05 m. Taller than Willow and much
+  rounder.
+- Read at a glance: a bottom-heavy pear of a beaver with a wide cream
+  muzzle and two small front teeth, a low mustard tool belt with a
+  bulging pouch, a broad flat paddle tail, and a short adze in his hand.
+
+======================================================================
+2. COLOURS (the approved S1 palette, matte clay, roughness .84, no metal)
+======================================================================
+  0  8A5A3C  chestnut coat: head, body, arms, legs, feet
+  1  F0DFC2  cream: muzzle lobes, chest and belly patch, inner ears,
+             teeth, and the adze blade (worn pale steel, still matte)
+  2  B38631  mustard: the tool belt and pouch, his one big accent
+  3  A46F4E  leather: belt buckle edge, pouch flap and stitching, adze
+             handle wrap, and the paddle tail
+  4  302431  ink: eyes, brows, nose
+
+Notes:
+- card.json suggests a near-black tail (#514044) and a steel-grey adze
+  (#63696B). Do NOT use them. Dark parts turn into black blobs under
+  the night grade, which is the rejected look. The tail uses the warm
+  leather brown (3): it is a clearly different material from the fur
+  but stays mid-value. The adze blade is cream.
+- The rejected beaver was dark chocolate with black disc feet. Barnaby
+  must read as warm, mid-value chestnut in every view.
+
+======================================================================
+3. SHAPE AND PROPORTIONS
+======================================================================
+OVERALL SILHOUETTE
+- A soft bottom-heavy pear: narrow at the shoulders, widest at the low
+  belly and hips. He sits low, like a sack of flour.
+- High rounded forehead, small round ear nubs, and the paddle tail
+  showing clearly behind him in the three-quarter and side views.
+- Everything overlaps and flows together: one continuous silhouette,
+  no gaps, no floating parts.
+
+PROPORTIONS
+- Head about 34-35% of his height. The card says 37%; stay inside the
+  rule's 30-36%.
+- He is a round-bodied exception like Elder Bramble: his head is a bit
+  narrower than his wide belly (about 0.8-0.85 x the belly width) but
+  clearly wider than his shoulders.
+- Short legs: hips at about 18-19% of height.
+- Belly widest at about a quarter of his height. The body narrows
+  smoothly into soft sloping shoulders, with no visible neck. The head
+  sits down into the shoulders.
+
+HEAD
+- A round head slightly taller than a sphere, with a high domed
+  forehead. Not a flat bean, not a ball on a stick.
+- Ears: two small round nubs set high and wide on the crown, chestnut
+  outside and cream inside. They are only about a fifth of the head's
+  width. Beavers have little ears.
+- Eyes: big, dark, tall ink ovals with one cream glint each, upper
+  left.
+  - Set at about 0.4 of the head's half-width from the centre, slightly
+    above the middle of the head.
+  - Scale them up with his large head so they do not look tiny. This was
+    the rejected beaver's main fault: "tiny eyes on a blank forehead".
+- Brows: short tapered ink strokes, a gentle relaxed arc, the inner end
+  slightly lifted. Kind and a little proud. Never angled down toward
+  the nose (that reads cross).
+
+MUZZLE AND TEETH
+- A wide cream muzzle in two plump side-by-side lobes, pushed forward
+  so it overlaps the lower head.
+  - The muzzle is wider than it is tall, about half the head's width.
+  - It fills the lower third of the face, starting just below the eyes.
+    No blank fur band between the eyes and the muzzle.
+- Round cheeks: the chestnut cheeks swell out softly beside the
+  muzzle, giving a friendly chubby face.
+- Nose: a small ink "velvet" oval on top of the muzzle, where the two
+  lobes meet. Small, not a big black button.
+- Teeth: two short cream incisors just under the muzzle split, side by
+  side, with a tiny gap between them.
+  - They are as wide as the nose and only peek out by about half their
+    width.
+  - Cute and tidy, never long buck teeth.
+- The mouth is the viseme mesh. Do not model a lip line.
+
+CHEST
+- A soft cream oval patch on the front of the body, from just under the
+  chin to the top of the belt.
+- The belt crosses over its lower edge, so it reads as cream fur under
+  the belt.
+
+ARMS AND PAWS
+- Thick tapered tube arms in chestnut, wide where they sink into the
+  shoulders and narrowing toward the wrist. No separate sausages stuck
+  on the side.
+- Broad working paws, a little wider than the wrist, with square
+  knuckles: three soft finger bumps across the front.
+- Left arm: hangs relaxed, the paw resting on the pouch.
+- Right arm: bent at the elbow, holding the adze.
+  - Fingers are wrapped round the handle, holding it IN the paw.
+  - The adze head is up and forward of the shoulder, resting against his
+    shoulder, as a craftsman carries a tool.
+
+LEGS AND FEET
+- Very short, thick chestnut legs that come out from under the belly.
+- Big rounded chestnut feet, flat underneath, a little wider than long,
+  with three soft toe bumps at the front.
+- Same colour as the fur, never black discs. The rejected beaver had
+  black discs.
+
+PADDLE TAIL
+- His species signature. Make it big and clear.
+- A broad, flat, rounded-oval paddle, about as wide as his hips and
+  about a third of his height long.
+- It comes out from the base of his back. It rests low, nearly flat to
+  the ground behind him, with its far end slightly lifted and a softened
+  tip.
+- Thin and flat, with slightly rounded edges.
+- Leather brown, with a soft shallow crosshatch pattern pressed into the
+  top: like scales, a few gentle diagonal grooves each way. Not sharp
+  ridges or a dense grid.
+- It must clear the rump in the three-quarter view, so the tail reads
+  in the silhouette.
+
+======================================================================
+4. WARDROBE AND PROPS
+======================================================================
+TOOL BELT (his one signature outfit piece)
+- A wide mustard belt sitting low on the hips, below the widest part
+  of the belly, slightly tilted (lower on his left).
+- It has real thickness, a leather-brown edge line, and a few small
+  stitches along it.
+- Buckle: a simple square mustard frame with a leather edge, a little
+  off-centre. Not a cream rectangle; the rejected one was a flat tag.
+- Hip pouch: on his left hip.
+  - A slightly overfilled mustard pouch with a leather flap that does
+    not quite close.
+  - Two small things poke out of it: the round end of a pencil (cream)
+    and a short rolled measuring rule (leather).
+  - It bulges, so it looks used and full.
+- Optional: two small leather tool loops on the right side of the belt,
+  empty, where the adze lives.
+
+ADZE (hand prop)
+- A short tool, about as long as his forearm plus paw.
+- Handle: warm leather-brown wood with a mustard wrap near the grip.
+- Head: a low offset cream blade, set at a right angle to the handle
+  like a small hoe. A curved cutting edge, bevelled, with soft edges.
+- Held firmly in the right paw, resting against his shoulder.
+
+FITTING PLANK (set prop, not part of his look sheet)
+- Keep it off the turnaround. If you show it, put it in a separate small
+  render: a long pale plank with bevelled ends and two pencil witness
+  marks.
+
+======================================================================
+5. EXPRESSION AND POSE FOR THE LOOK SHEET
+======================================================================
+- A neutral standing pose. A warm, content, slightly proud face: eyes
+  open and friendly, brows relaxed, and the muzzle suggests a small
+  smile.
+- Weight on both feet, belly forward a touch, adze on the shoulder,
+  other paw on the pouch.
+
+======================================================================
+6. WHAT TO AVOID (lessons from Nana, Ottilie and the rejected beaver)
+======================================================================
+- Dark chocolate or near-black fur, a black tail, black disc feet.
+- Tiny eyes on a big blank forehead.
+- Long buck teeth.
+- A muzzle that sits too low, with fur between it and the eyes.
+- Arms as separate sausages with seams at the shoulder.
+- A perfectly round ball body. He is a PEAR: narrow top, wide low
+  belly.
+- A belt with a flat cream tag buckle.
+- A thin or small tail that disappears behind the body.
+- A grid of sharp ridges on the tail.
+- Random dots, freckles or flecks that do not describe a real thing.
+- Stern, angled-down brows.
+- Anything copied from another game or film beaver. He must be original
+  to MossHollow.
+
+======================================================================
+7. TARGETS AND CHECKS
+======================================================================
+- SUPPORT tier: 10-16k triangles. Close-up forms (head, muzzle, chest)
+  get a subdivision level.
+- Height 1.10 x Willow. Head 34-35%. Hips about 18-19%. Foot radius
+  0.11-0.15.
+- Silhouette row: use an angle of about 45-60° so the paddle tail and
+  the muzzle both show.
+- Answer all eight self-checks yes or no in your report.
+- Flag to the user, so they can decide:
+  a) the tail colour (leather instead of the card's near-black);
+  b) the cream adze blade instead of steel grey;
+  c) head 34-35% instead of the card's 37%.
+- Log one [Astra] line in out/mosshollow_town/LOG.md, update STATUS.md,
+  then STOP for the user's approval.

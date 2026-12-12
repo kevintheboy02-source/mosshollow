@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+*_log.txt
+*_err.txt
+.env*
+out/**/v2/maps/
+out/**/v2/face_keys/

@@ -1,0 +1,203 @@
+MOSSHOLLOW CAST STYLE BRIEF, for ChatGPT (Astra / Sol)
+Written 2026-12-05. Read all of this before you touch any town character.
+
+======================================================================
+0. PASTE THIS TO START THE SESSION
+======================================================================
+You are rebuilding the four MossHollow town characters: Nana Clover (badger),
+Ottilie Hush (owl), Barnaby (beaver) and Rook (crow). The current builds were
+rejected. They look ugly and do not match the original cast.
+Before you write code:
+  1. Read E:\Animationvideo\STYLE_mosshollow_cast_for_chatgpt.txt (this file).
+  2. Open out/mosshollow_town/style_ref/GOOD_original_four_turnarounds.png.
+     It shows the target look: Willow, Elder Bramble, Pip and Tansy.
+  3. The rejected BAD_* images were deleted on 2026-12-08. Section 1 below
+     describes what went wrong with them. Do not repeat any of it.
+  4. Read src/videos/mosshollow/blender/mosshollow_chars.py from start to end.
+     Its functions willow(), bramble(), pip() and tansy() are the style. Copy
+     their construction methods, not their exact shapes.
+  5. Write back a short "style lessons" list in your own words, with one line
+     per rule in section 2. Then rebuild ONE character (Nana Clover first).
+     Render a turnaround next to Willow and stop for approval.
+Do not batch all four. Each one gets approved before the next is built.
+
+======================================================================
+1. WHY THE NEW FOUR FAILED (compare the BAD images to the GOOD sheet)
+======================================================================
+a) Muddy, dark palettes. The badger is #545057 grey with #2E2830 near-black
+   feet. Rook is #38343B / #25272B. The owl is dark grey. Under the night
+   grade these turn into black blobs. Every original has a MID-VALUE,
+   WARM-SATURATED main colour: terracotta otter, cocoa hedgehog, honey moth,
+   cornflower-blue rabbit.
+b) Built from loose primitive blobs. The parts-card pipeline
+   (mosshollow_town_support.py) only places ovals, cones and lines. So:
+   - arms are separate sausages stuck on the side;
+   - legs are cones;
+   - feet are flat black discs;
+   - Rook's head floats on a ring collar.
+   The originals use stroke() tubes, which taper from shoulder to wrist and
+   sink into the body, and lathe() bodies with a real profile curve.
+c) Faces are wrong.
+   - The owl's face disc is a flat grey plate that eats the whole head, with
+     goggle rings.
+   - The beaver's muzzle sits below a tiny-eyed blank forehead.
+   - The badger's eyes are lost inside the dark stripes.
+   The originals have big, dark, tall-oval eyes with one white glint, a
+   tapered ink brow above each eye, a soft cream muzzle and a small dark
+   velvet nose.
+d) No cream "belly / face" contrast and no warm accent cloth. Every original
+   has 1 main fur colour + 1 cream + 1-2 cloth accents + ink.
+e) Odd extras that read as noise: ridge "fingers" on the owl wing, a tiny
+   brass dot collar, and flour flecks that look like a rash.
+f) Proportions drift. The owl is a tall egg with stubby legs and a giant face.
+   Rook has spindly stilt legs and a wedge beak bigger than its head.
+
+======================================================================
+2. THE MOSSHOLLOW CHARACTER RULES (measured from mosshollow_chars.py)
+======================================================================
+Coordinates: Blender Z-up, face toward -Y, standing on z = 0.
+
+R1  CHIBI PROPORTIONS
+    - Head is 30-36% of standing height. Willow's head is ~0.60 m of 1.89 m;
+      Tansy's is ~0.49 m of 1.67 m without ears.
+    - Head width is 1.1-1.3x body width, except a round-bodied character
+      like Bramble.
+    - Short legs: the hip sits at 17-22% of height.
+    - Big rounded feet, 0.11-0.15 radius, with 3 toe bumps where the species
+      has toes.
+
+R2  ONE CONTINUOUS SILHOUETTE
+    - Head, body, arms and legs overlap by 20-40% of their radius.
+    - No visible gaps, no floating collars, no stick limbs.
+    - Test: at 120 px tall (see GOOD_original_four_silhouettes.png) the
+      species must read from the black silhouette alone.
+
+R3  BUILD WITH THE ORIGINAL HELPERS, not with the parts card
+    - lathe()  for the body or coat. Give it 6-8 authored rings
+      (z, rx, ry, cx, cy) so it has a waist, belly and shoulders.
+    - oval()   for head, haunches, feet, muzzle, ears and paws. Use
+      detail 24-32 on the head and other close-up forms.
+    - stroke() for arms, tails, scarves, straps, brows, whiskers, spectacles
+      and prop handles. Use a TAPERED radius list, for example
+      [.082,.073,.06] for arms.
+    - block()  for bags and pockets, with a bevel.
+    Import these from mosshollow_chars (support.py already does
+    `import mosshollow_chars as shapes`). Write one authored function per
+    character, like willow(), then feed the result into the existing
+    rig/bake/export steps.
+
+R4  FACE RECIPE (copy these numbers, then scale with the head)
+    - eye():        oval radii (.047,.027,.063) x scale 0.78-1.0, ink colour.
+                    Glint (.011,.005,.014) offset up-left, cream.
+    - Eye spacing:  centres at +/-0.40-0.42 x head half-width. Eye height
+                    sits slightly ABOVE the head centre.
+    - Brow:         stroke of 3 points arcing over each eye, radii about
+                    [.009,.016,.006], ink. The expression lives here.
+    - Muzzle:       a cream oval or two lobes, pushed forward (-Y) so it
+                    overlaps the head.
+    - Nose:         a small ink "velvet nose" oval on the muzzle top.
+    - The mouth is a viseme mesh made by make_mouth(); don't model a
+      separate lip line.
+    - The face reads at a glance: big eyes, soft muzzle, tiny nose. Nothing
+      else on the face unless it is the character's ONE signature item
+      (Bramble's round spectacles).
+
+R5  PALETTE (5 colours, same order as PALETTES in mosshollow_chars.py)
+    [0] main fur:   mid value (HSL lightness 35-60%), warm or clearly hued.
+                    Never grey-black.
+    [1] cream:      face, chest or belly, lightness 80-90%.
+    [2] cloth A:    the big accent (scarf, shawl, cape) in a saturated
+                    teal / sage / mustard.
+    [3] cloth B:    brass, leather or a second cloth.
+    [4] ink:        #302431 (shared by everyone) for eyes, nose and brows.
+    Roughness 0.84 (soft matte clay) on all of them, no metal.
+    Originals for reference:
+      Willow  995C41 E9CDA3 377D77 C89148 302431
+      Bramble 725447 E4C6A1 64796B C49966 302431
+      Tansy   687C91 EFDDC5 D6A047 A06150 302431
+      Pip     CEAA67 F5DEAA 956845 FFF0BA 302431
+    Dark-coloured species get a STYLISED, lighter, hued version:
+      Rook (crow)   slate-indigo ~#4E5677, with a dusty-blue cream chest
+                    ~#C9CFDF. Waistcoat in warm brick or mustard.
+      Badger        warm dove-grey ~#8C8A93 body. Stripes in soft charcoal
+                    ~#3E3A44, kept narrow so the eyes sit on the cream
+                    stripe.
+      Owl           tawny ~#A9825E with cream face ~#EBD9BC, NOT grey.
+      Beaver        chestnut ~#8A5A3C (warmer and lighter than now), cream
+                    muzzle.
+    These are starting points. Show swatches next to the original four
+    before building.
+
+R6  ONE SIGNATURE ACCESSORY SET, with real detail
+    - Each original has one wardrobe piece plus one prop:
+      - Willow: scarf + satchel + oil can.
+      - Bramble: shawl + spectacles + root stick.
+      - Tansy: cape + letter + paddle.
+    - Cloth has thickness, a hem or fringe, and a few stitches. Props are
+      held IN the paw, with fingers wrapped round them, not floating beside
+      it.
+    - No random dots, ridges or freckles that don't describe a real thing.
+
+R7  SPECIES READ WITHOUT REALISM
+    - Pick 2-3 shape cues per species and push them:
+      - otter: long tapered tail, whisker pad;
+      - hedgehog: swept quills;
+      - rabbit: one upright ear, one folded.
+    - New cast:
+      - badger: stripe mask, low wide body, short brush tail;
+      - owl: ear tufts, round face with soft feather edge (not rings),
+        folded wing that is part of the body silhouette;
+      - beaver: flat paddle tail with a crosshatch, two front teeth,
+        round cheeks;
+      - crow: short thick beak (shorter than the head is deep), feather
+        tuft on the crown, 3-feather tail, sturdy short legs with 3 toes.
+
+R8  QUALITY BARS (the same ones used for the originals)
+    - Close-up forms (head, muzzle, face, chest) get a subdivision level.
+    - Triangles per SUPPORT character: 10-16k.
+    - Smooth shading everywhere except bevelled hard props.
+    - Height relative to Willow: as in the cards (0.95-1.20).
+
+======================================================================
+3. MOOD REFERENCE (Tsuki's Odyssey and similar cosy games)
+======================================================================
+Take only the FEELING:
+  - soft, rounded, toy-like animals;
+  - matte pastel-warm colour;
+  - gentle, sleepy-kind expressions;
+  - simple readable shapes with a few hand-made details;
+  - calm, never scary.
+Do NOT copy any character, design, outfit, logo or colour scheme from that
+game or any other. Every design must be original to MossHollow, and the four
+originals are the actual style standard.
+
+======================================================================
+4. WORKFLOW AND GATES
+======================================================================
+- Work only in:
+  - blender/mosshollow_town_*.py
+  - out/mosshollow_town/
+  - public/mosshollow_town/
+  - src/videos/mosshollow_town/
+- Never edit src/videos/mosshollow/ (the finished short). Import from it
+  read-only.
+- For each character:
+  1. Swatch sheet next to the original palettes.
+  2. Authored build function.
+  3. Cycles turnaround (front, 3/4, side, back) using render_cast() settings.
+  4. A lineup PNG with Willow at shared scale.
+  5. A 120 px silhouette row with the original four.
+- STOP and wait for approval after each character. Don't rig, bake or
+  export until the look is approved.
+- Low-quality previews only. No full renders without approval.
+- Log each step in out/mosshollow_town/LOG.md and add a line to STATUS.md.
+
+Self-check before showing anything. Answer each with yes or no in the report:
+  [ ] Would this character look like it belongs in GOOD_original_four_turnarounds.png?
+  [ ] Main colour mid-value and hued, not grey-black?
+  [ ] Big eyes with glint, ink brows, cream muzzle, small nose?
+  [ ] Limbs are tapered tubes that sink into the body, with no gaps?
+  [ ] Feet are rounded fur-coloured forms, not black discs?
+  [ ] Species readable from the 120 px silhouette?
+  [ ] One signature outfit + prop, held properly?
+  [ ] Nothing copied from another game?

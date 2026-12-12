@@ -1,0 +1,40 @@
+{
+  "slug": "ottilie_hush",
+  "name": "Ottilie Hush",
+  "species": "Great grey owl",
+  "role": "Librarian and star-keeper",
+  "district": "Star Loft",
+  "tier": "SUPPORT",
+  "heightRelativeToWillow": 1.2,
+  "silhouette": "Tall upright egg, dominated by the wide rounded facial disc, with folded wings and a slim vertical chart at one side.",
+  "personality": "She dates every star chart in the margin so the next reader can tell what changed.",
+  "voiceLetter": "C",
+  "proportions": {
+    "bodyWidthToHeight": 0.48,
+    "headWidthToHeight": 0.6,
+    "headHeightToHeight": 0.43,
+    "legHeightToHeight": 0.11
+  },
+  "speciesParts": {
+    "ears": "Two short soft swept crown tufts (user decision 2026-12-08, replaces 'smooth crown without ear tufts')",
+    "beak": "Short hooked beak centered low on the facial disc",
+    "wings": "Long closed wings that taper to the hip",
+    "tail": "Short layered feather fan",
+    "markings": "Nested ash-gray disc rings and soft bark-gray wing barring"
+  },
+  "wardrobe": "Low half-moon spectacles and a narrow midnight-blue shoulder wrap.",
+  "accent": "#292D55",
+  "palette": {
+    "Bark-gray feather": "#6B6566",
+    "Silver disc": "#B9AFA1",
+    "Dark disc rim": "#423D45",
+    "Midnight wrap": "#292D55",
+    "Chart paper": "#DEBD8B"
+  },
+  "props": [
+    {
+      "name": "Star chart scroll",
+      "description": "Carried against the outer wing with a loose rolled end and midnight ribbon."
+    }
+  ]
+}

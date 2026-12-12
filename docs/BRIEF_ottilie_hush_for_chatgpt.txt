@@ -1,0 +1,220 @@
+OTTILIE HUSH: LOOK BRIEF FOR CHATGPT (Astra / Sol)
+Written 2026-12-08 by Claude. Read STYLE_mosshollow_cast_for_chatgpt.txt first.
+Build her the same way you built Nana Clover v2, which the user approved.
+
+======================================================================
+0. PASTE THIS TO START
+======================================================================
+Build Ottilie Hush, the second MossHollow town character, on the same
+authored path as Nana Clover v2:
+  - one Python builder, blender/mosshollow_town_ottilie.py
+  - registered in AUTHORED in blender/mosshollow_town_support.py
+  - previewed with mosshollow_town_charkit.py --look ottilie_hush
+  - sheets made with mosshollow_town_look_sheet.py ottilie_hush
+Put the outputs in out/mosshollow_town/cast/ottilie_hush/v2/:
+  - turnaround
+  - Willow lineup
+  - 120 px silhouette row
+Stop for the user's approval. Do not rig, bake or export.
+Section 2 describes the character in detail. Follow it closely. Where it
+gives numbers, they are measured from a draft that already passes the
+style rules.
+
+======================================================================
+1. WHO SHE IS
+======================================================================
+- Great grey owl. Town librarian and keeper of the star charts.
+- SUPPORT tier, 10-16k triangles.
+- Personality: quiet, kind, a little sleepy and very patient. She speaks
+  softly ("Hush"). She is never stern and never spooky.
+- Height: 1.20 x Willow, which is 2.239 m when Willow is 1.8658 m. She is
+  the tallest of the cast: a big, soft, cosy owl.
+- Read at a glance: big round owl head with two soft feather tufts,
+  cream heart-shaped face, half-moon reading glasses, indigo capelet with
+  a star, and a rolled star chart under her wing.
+
+======================================================================
+2. DESIGN IN DETAIL (authored metres, Z up, face toward -Y, feet on z=0)
+======================================================================
+Raw build is about 2.12 m tall before the look step scales it to 2.239 m.
+
+PALETTE (6 slots, roughness .84, matte clay, no metal)
+  0  A9825E  tawny feathers (main body and head)
+  1  EBD9BC  cream: facial disc, chest, chart paper, stars
+  2  495F9B  indigo: capelet, chart ribbon, chart's inside sheet
+  3  BF965F  ochre: spectacles, beak, capelet hem, star clasp, chart end bands
+  4  302431  ink: eyes, brows (shared by the whole cast)
+  5  8E6A4B  deeper tawny, same hue, about 42% lightness. Use it only on
+             the folded wings, the wing tips and the tail fan.
+  Slots 0-4 are the user-approved S1 palette. Slot 5 is a new suggestion,
+  so show it to the user and say it is new. Like Nana's sixth slot, it
+  separates the wings from the body. It also keeps her from reading as
+  the same peach-tan as Nana.
+
+BODY: "Feather coat", a lathe with 28 sides
+  - Pear shape: a full low belly, soft sloping shoulders and a short
+    trunk. It must NOT be a straight pill or capsule.
+  - Rings (z, rx, ry, cy):
+      .22 .15 .15 .05
+      .32 .30 .27 .04
+      .52 .41 .35 .03
+      .72 .42 .36 .02
+      .92 .39 .34 .01
+      1.10 .34 .30 0
+      1.27 .28 .26 -.01
+      1.43 .20 .19 -.02
+  - Pale chest: a cream oval at (0,-.215,.86), size (.28,.15,.38), named
+    "Pale chest" so it gets the close-up subdivision.
+    - Push the lower half down into 4 soft scallops, like the tips of
+      breast feathers, so it is not a flat sticker.
+    - Its top is hidden under the capelet.
+
+HEAD: "Head", an oval at (0,-.02,1.75), size (.50,.41,.36), detail 24
+  - Round, slightly broad dome. Flatten the very top only a little; it
+    must NOT be a flat-topped peanut from the back.
+  - Build the whole head group (head, disc, eyes, brows, beak,
+    spectacles, tufts) at these heights. Then lower every head-chain
+    object by .07 so it sits on the short trunk with no neck.
+  - Measures after the drop:
+    - head about 33% of height
+    - head width about 1.15 x body width
+
+CROWN TUFTS: two strokes in tawny (0)
+  - Short, soft, feathery tufts swept OUT and BACK from the crown
+    corners, with a rounded tip.
+  - Knots: (±.22,-.02,2.03) (±.34,.03,2.085) (±.45,.09,2.10) (±.50,.13,2.085)
+  - Radii [.080,.058,.034,.016], squash (1,.6).
+  - They must NOT be upright pointed cat ears.
+  - card.json says "smooth crown without ear tufts". The tufts follow R7
+    and are what makes the 120 px silhouette read as an owl, so the user
+    must choose. Say so in your report.
+
+FACIAL DISC: "Face", a cream oval at (0,-.235,1.72), radii (.42,.20,.29), detail 20
+  - Covers about 84% of the head width and runs down under the capelet,
+    so there is no tawny chin band (that reads as a hood).
+  - Heart or two-lobe top: dip the top centre about 18% so a little
+    tawny comes down between the eyes toward the beak.
+  - Edge: a soft, low scallop (12 lobes, about 3% depth) on the rim only.
+  - NO rings, NO goggle circles, NO hard plate. The rejected owl had a
+    flat grey plate with goggle rings.
+
+EYES: shapes.eye() at x ±.205 (0.41 x head half-width), z 1.80, scale 1.35
+  - Big, dark, tall ovals with one cream glint, set slightly above the
+    head centre.
+  - The head is huge, so the eyes must be scaled up or they look tiny.
+
+BROWS: 3-point ink strokes, radii [.009,.016,.006]
+  - Kind and a little sleepy: a gentle arc with the INNER end slightly
+    raised and the outer end falling away.
+  - Points: (±.135, 1.945) (±.205, 1.95) (±.28, 1.905), laid on the disc.
+  - Never angled down toward the beak, which reads stern.
+
+BEAK: one short ochre hooked stroke, low on the disc
+  - Knots (0,-.40,1.672) (0,-.465,1.640) (0,-.482,1.600) (0,-.462,1.566).
+  - Radii [.043,.034,.019,.004].
+  - It projects just enough to show in profile. Keep it small (R7).
+
+HALF-MOON SPECTACLES: thin ochre strokes, radius .0085
+  - Each lens is a flat top with a lower half-circle, centred at x ±.205.
+  - Top at z 1.772, radius .092, lower arc squashed to .82.
+  - The flat top must cross the LOWER part of the eyes, so they plainly
+    read as glasses she peers over. Set lower, they read as a grin or
+    eye bags.
+  - Add a bridge dipping at the centre and two temples running back to
+    the head sides.
+  - Lay everything just in front of the disc surface.
+
+CAPELET: "Indigo shoulder wrap", a cloth mesh in indigo (2)
+  - Built as a ring mesh (32 around, 8 rows) that follows the coat
+    surface.
+  - Hugs the neck at about z 1.385, flares over the shoulders and the
+    tops of the wings, and hangs about .24 down.
+  - Dips slightly at the front.
+  - One row is the ochre (3) turned hem.
+  - Solidify .014 so it has real thickness.
+  - Clasp: a small ochre five-point STAR at the front, with a little
+    depth, plus two short indigo knot tails hanging below it. It must
+    NOT be a round dot; the rejected owl had a brass dot collar.
+  - Embroidered detail: one small flat cream star on the left front panel
+    (her star-keeper motif).
+
+FOLDED WINGS: deeper tawny (5)
+  - Ovals at (±.315,.07,.82), size (.12,.26,.44), tilt ±.08.
+  - Sunk well into the body so there is no seam or crevice in the front
+    and back views. Tops tucked under the capelet.
+  - Lower tip narrowed and swept back.
+  - Primary-tip strokes run back and down. They MEET above the tail and
+    must not cross into a pointed flap.
+  - NO ridge "fingers" on the wings.
+
+LEFT WING HOLDS THE CHART
+  - A tapered "carrying wing tip" stroke curls forward from the left
+    wing, (.40,-.02,1.00) to (.475,-.155,.845).
+  - Three short "wrapping primary" feather strokes wrap round the chart
+    at z .815-.875. Feathers, not a human fist.
+
+STAR CHART (prop, socket_main on hand_L, about (.50,-.18,.84))
+  - Cream rolled scroll, a lathe at (.505,-.18), z .50-1.09, radius about .05.
+  - Ochre end bands.
+  - Indigo ribbon tied round the middle, with two short tails.
+  - The outer sheet peels open at the top. Its inside is INDIGO with
+    4 cream stars and a thin cream constellation line, so it reads as a
+    star chart instantly.
+  - Optional, if it fits the budget: make it a little bigger or hold it
+    a little higher so it reads in the lineup.
+
+TAIL: "Tail fan" in deeper tawny (5)
+  - A short fan at (0,.42,.33), size (.13,.035,.15), with three soft
+    rounded feather points at its end.
+  - Angled back about 60°, so it shows in the side view and does NOT
+    hang between the feet in the front view.
+
+LEGS AND FEET: tawny (0)
+  - Feathered haunch ovals at (±.19,.03,.28), size (.145,.15,.16). They
+    peek out under the belly as soft feathered "trousers".
+  - Feathered feet at (±.18,-.09,.10), size (.13,.17,.10), each with
+    3 toe bumps.
+  - Same colour as the body, never dark discs, no talons.
+
+MEASURED TARGETS (the draft hit all of these; stay close)
+  - 15,916 triangles, under the 16k cap. Use detail 20 on the disc and
+    16 on the chest.
+  - Height 2.239 m (1.20 x Willow).
+  - Head 33% of height.
+  - Head width 1.15 x body width.
+  - Hip at 19%.
+  - Foot radius .14.
+  - No armature, no animation.
+
+======================================================================
+3. WHAT TO AVOID (from two rounds of independent review)
+======================================================================
+- A flat-topped peanut or mushroom head. The 120 px silhouette must say
+  OWL.
+- A long featureless pill body.
+- Wings as separate side sausages with dark seams.
+- Specs sitting under the eyes, where they look like a grin.
+- Stern, angled brows. She is kind and sleepy.
+- A face disc with a jagged, notched or hard-plate edge.
+- A round dot clasp.
+- A tail hanging between the feet.
+- Crossed wing tips forming a "rump" shape at the back.
+- Grey or dark palettes.
+- Concept closeness: no curator or stargazer owl from other games. Keep
+  her look original: tawny great grey with an indigo star capelet,
+  half-moon reading specs and a peeled star chart.
+
+======================================================================
+4. CHECK, LOG, STOP
+======================================================================
+1. Render the four 600 px views, the Willow lineup and the 120 px
+   silhouette row (use a 20° silhouette angle so the tufts and wing
+   show).
+2. Look at them yourself and answer the eight self-checks in the style
+   brief with yes or no.
+3. Note two decisions for the user:
+   a) crown tufts vs the card's "no tufts";
+   b) the new sixth wing colour 8E6A4B.
+4. Add one line to out/mosshollow_town/LOG.md ([Astra] ...) and update
+   STATUS.md.
+5. STOP. Do not rig, bake or export until the user approves the look.

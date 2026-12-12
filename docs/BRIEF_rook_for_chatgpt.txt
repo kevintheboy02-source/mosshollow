@@ -1,0 +1,217 @@
+ROOK: LOOK BRIEF FOR CHATGPT
+Written 2026-12-08 by Claude. This is a description only: no code from me.
+You already know the MossHollow cast style. Build her in that style, the
+same way you built Nana Clover v2, which the user approved.
+
+======================================================================
+0. PASTE THIS TO START
+======================================================================
+The next MossHollow town character is Rook, the crow who keeps the
+Lantern Tower.
+1. Re-read STYLE_mosshollow_cast_for_chatgpt.txt.
+2. Look at out/mosshollow_town/style_ref/GOOD_original_four_turnarounds.png
+   and out/mosshollow_town/cast/rook/DESIGN.md.
+3. Build her from the description below.
+4. Make her look previews on the same path as Nana, in
+   out/mosshollow_town/cast/rook/v2/:
+   - four-view turnaround
+   - shared-scale lineup with Willow
+   - 120 px silhouette row with the original four
+5. Answer the eight self-checks, add one LOG.md line, and STOP for the
+   user's approval. Do not rig, bake or export.
+
+======================================================================
+1. WHO SHE IS
+======================================================================
+Rook keeps the Lantern Tower in the Star Loft. Every evening she climbs
+the stairs counting each step aloud. She leaves a lamp burning whenever
+someone is late home.
+- Mood: brisk, dependable, a little fussy and tidy, warm underneath.
+  Think of the neighbour who always notices you got home safe.
+- She is never sinister, ragged, spooky or "evil crow". No sharp
+  menacing shapes.
+- Height: 1.0 x Willow, about 1.87 m. Same height as Willow, but rounder
+  and more upright.
+- Read at a glance:
+  - a compact slate-blue bird with a round head and a little crown tuft
+  - a short warm brass beak
+  - a brick-red waistcoat with brass buttons
+  - a wooden wick pole held upright beside her
+
+======================================================================
+2. COLOURS (the approved S1 palette, matte clay, roughness .84, no metal)
+======================================================================
+  0  4E5677  slate-indigo feathers: head, back, wings, tail, legs, feet
+  1  C9CFDF  dusty-blue cream: face patch around the eyes, chest,
+             eye glints
+  2  B46149  brick: the waistcoat, her one big accent
+  3  B79A63  brass: beak, waistcoat buttons, pole hook and fittings,
+             waistcoat patch stitching
+  4  302431  ink: eyes, brows
+
+Notes:
+- The old card had near-black cinder feathers and a graphite beak.
+  Do NOT use them. Dark birds turn into black blobs under the night
+  grade. Her slate-indigo must read as a clear mid-value BLUE, lighter
+  than the ink in every view.
+- The wick pole shaft is NOT dark. Make it warm brass-tan (3). Or, if
+  you add a sixth slot as Nana and Ottilie did, use a light wood brown
+  and flag it to the user.
+
+======================================================================
+3. SHAPE AND PROPORTIONS
+======================================================================
+OVERALL SILHOUETTE
+- A compact, upright, soft egg-shaped bird that leans forward a little
+  from the hips, as if about to bustle off up the stairs.
+- She is NOT a lean wedge and NOT a realistic crow. She is round and
+  toy-like like the rest of the cast.
+- Clear species cues at 120 px:
+  - the little crown tuft
+  - the short beak pointing forward
+  - the neat three-feather tail behind
+  - the upright pole beside her
+- One continuous silhouette: the head sits down into the shoulders. No
+  neck ring, no collar, no gap.
+
+PROPORTIONS
+- Head about a third of her height (32-34%), and a little wider than her
+  body (about 1.1-1.2x).
+- Legs short and sturdy: hips at about 20% of height.
+- Body widest at the chest and belly, about a third of the way up.
+  Soft rounded shoulders.
+
+HEAD
+- Round, slightly broad, with a gently domed crown.
+- Crown tuft: three short soft feathers swept back from the top of the
+  head, slate-indigo, like a little cowlick. Small, about a fifth of the
+  head's width, soft and rounded. Not spiky.
+- Face patch: a soft dusty-blue cream area around and below the eyes,
+  blending into the chest under the beak. The eyes sit on this lighter
+  patch so they never get lost in dark feathers.
+- Eyes:
+  - big, dark, tall ink ovals with one cream glint each, upper left
+  - set at about 0.4 of the head's half-width from the centre, slightly
+    above the middle of the head
+  - big enough to hold up on her round head
+- Brows: neat tapered ink strokes, a gentle arc with the inner end
+  slightly lifted. Alert and friendly, a touch fussy. Never angled down
+  into a glare.
+
+BEAK
+- Short, thick and soft: a rounded wedge with a gentle downward curve at
+  the tip.
+- Shorter than the head is deep, about a third of the head's width long.
+- Wide at the base where it sinks into the face, so it looks attached,
+  not stuck on.
+- Warm brass, matte. Not graphite, not long, not sharp. The rejected
+  crow's beak was bigger than its head.
+- The mouth is the viseme mesh. Do not model a lip line.
+
+CHEST
+- A soft dusty-blue cream chest oval running from under the beak down
+  to the belly.
+- The waistcoat frames it at the sides.
+- Its lower edge is softly scalloped like breast-feather tips.
+
+WINGS AND "HANDS"
+- Folded wings that are part of the body silhouette: long soft forms
+  sunk into the sides, tapering down and back.
+- Their tips sweep behind toward the tail. No separate sausages, no
+  seams, no ridge "fingers".
+- Squared wrist: at the wing bend (about chest height) the wing has a
+  soft rounded corner. This is where her "hand" comes forward.
+- Right wing: comes forward at the wrist and wraps round the wick pole.
+  Three short soft primary feathers curl round the shaft like fingers,
+  holding it IN the wing, close to her body.
+- Left wing: folded and resting, or tucked against the waistcoat.
+
+TAIL
+- Three neat overlapping feathers, each a soft rounded wedge, fanned
+  slightly, angled down and back.
+- Clearly visible in the side and three-quarter views. Slate-indigo.
+
+LEGS AND FEET
+- Short, sturdy, slightly thick slate-indigo legs. Never thin stilts.
+- Round feet with three soft forward toes and a small back toe nub.
+- Rounded and chunky, same slate colour. No black discs, no splayed
+  twigs, no claws.
+
+======================================================================
+4. WARDROBE AND PROPS
+======================================================================
+BRICK WAISTCOAT (her one signature outfit piece)
+- A short fitted waistcoat over the chest and back, open at the front so
+  the cream chest shows down the middle.
+- It ends at the top of the hips, with a soft pointed hem at each front
+  corner.
+- Real cloth thickness, a slight turned edge, and a soft line of stitches
+  along the hem.
+- Three small round brass buttons down one front edge.
+- One small square patch on the lower left front:
+  - a slightly lighter brick tone, or the same brick
+  - visible brass cross-stitches at its corners
+  - it says she mends her own things
+- No collar ring around the neck. The waistcoat starts at the shoulders.
+
+WICK POLE (hand prop)
+- A long lamp-lighter's pole, about 1.3x her height, held upright beside
+  her right side, close to the body, the base resting by her right foot.
+- Shaft: smooth, warm-coloured wood.
+- Top: a small brass hook that curls forward and a tiny brass cap for
+  the wick.
+- The hook should read clearly in the silhouette.
+- Held IN the wing, with the primary feathers wrapped round it at chest
+  height. Not floating, not held away from the body.
+
+SMALL LADDER (tower set prop, not on her look sheet)
+- Keep it off the turnaround. If you show it, use a separate small
+  render: a short wooden ladder with six rungs and slightly flared feet.
+
+======================================================================
+5. EXPRESSION AND POSE FOR THE LOOK SHEET
+======================================================================
+- A neutral standing pose. A bright, alert, kind face: eyes wide open,
+  brows lightly lifted, the beak closed with the hint of a pleased
+  little smile at the corners.
+- Weight slightly forward, pole upright on her right, left wing
+  relaxed.
+
+======================================================================
+6. WHAT TO AVOID (lessons from Nana, Ottilie and the rejected crow)
+======================================================================
+- Near-black or graphite feathers. Any part that renders as a black
+  blob.
+- A head floating on a ring collar, or a visible neck gap.
+- Spindly stilt legs, splayed twig feet, black disc feet.
+- A long, sharp or angular beak, or one bigger than the head.
+- A lean forward wedge body. She is a soft egg.
+- Wings as separate side sausages with seams, or wing ridges and
+  "fingers".
+- A dark pole held away from the body, or one floating beside the
+  wing.
+- Stern or glaring brows; a spooky or witchy mood.
+- Random dots, flecks or ragged feathers that do not describe a real
+  thing.
+- Anything copied from another game or film crow or bird character.
+  She must be original to MossHollow.
+
+======================================================================
+7. TARGETS AND CHECKS
+======================================================================
+- SUPPORT tier: 10-16k triangles. Close-up forms (head, face patch,
+  chest) get a subdivision level.
+- Height 1.0 x Willow.
+- Head 32-34% of height, and 1.1-1.2x body width.
+- Hips about 20% of height.
+- Foot radius 0.11-0.15.
+- Silhouette row: use an angle of about 45-60° so the beak, the crown
+  tuft, the tail and the pole hook all show.
+- Answer all eight self-checks yes or no in your report.
+- Flag to the user, so they can decide:
+  a) the soft compact egg body instead of the card's "lean forward
+     wedge";
+  b) the short legs instead of the card's "long exposed shins";
+  c) the warm pole colour, and a sixth wood slot if you add one.
+- Log one [Astra] line in out/mosshollow_town/LOG.md, update STATUS.md,
+  then STOP for the user's approval.

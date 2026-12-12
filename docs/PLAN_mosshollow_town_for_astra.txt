@@ -1,0 +1,206 @@
+BUILD PLAN: MOSSHOLLOW TOWN - cozy small-town expansion (cast + world)
+=======================================================================
+Written 2026-12-05 by Claude Code. Source material: out/mosshollow/CAST_EXPANSION_PLAN.md (voices, cast,
+references) and PLAN_driftwell_village_for_astra.txt (pipeline, hard rules). This plan turns those into
+tagged, ordered tasks.
+
+MODEL ROUTING - every task below is tagged with its owner.
+  [ASTRA-HIGH] = GPT-6.2 Astra, HIGH reasoning effort.
+                 New character meshes, rigs, bone and constraint work, face shape keys and visemes,
+                 shader code, the crowd/instancing system, the daily-schedule system, terrain and layout
+                 scripts, performance budgets, and any bug that has failed twice.
+  [SOL-MED]    = GPT-6.2 Sol, medium/default effort.
+                 Reference notes, design sheets, turnarounds, tex_check runs, props from existing kits,
+                 material tweaks, voices.json, ambient particles, sound beds, contact sheets, LOG/STATUS
+                 upkeep, low-res test renders.
+Handoff rules (same as the Driftwell plan):
+- Sol starts each phase. Hand to Astra at the first [ASTRA-HIGH] task, or after 2 failed tries at a bug.
+- Only one model edits a file at a time. Before stopping, add a line to out/mosshollow_town/LOG.md
+  (newest first) tagged [Astra] or [Sol]: what changed, what is next, which tag owns it.
+- Stop at every GATE for the user's approval. Never render 1080x1920 without approval.
+
+KICKOFF - paste to Sol first (medium effort):
+  "Read E:/Animationvideo/PLAN_mosshollow_town_for_astra.txt fully. Do STEP 0, then every [SOL-MED] task
+   in PHASE 1 and the [SOL-MED] design-sheet tasks for Batch 1 in PHASE 2. Stop at GATE 1 and log the
+   handoff to Astra."
+KICKOFF - paste to Astra next (high effort):
+  "Read E:/Animationvideo/PLAN_mosshollow_town_for_astra.txt and out/mosshollow_town/LOG.md. Do STEP 0,
+   then the [ASTRA-HIGH] tasks for the current batch in PHASE 2, up to its turnaround GATE. Stop for
+   approval."
+
+
+HARD RULES (read twice)
+1. Do NOT touch the finished short: src/videos/mosshollow/shots/**, src/videos/mosshollow/audio/**,
+   public/mosshollow/audio/**, out/mosshollow/final/**. New work goes in:
+     scene code   src/videos/mosshollow_town/
+     Blender      blender/mosshollow_town_*.py
+     assets       public/mosshollow_town/{chars,props,world}/
+     outputs      out/mosshollow_town/
+   Shared files (mats.ts, post.ts, rig.ts, faceLib.ts): COPY into mosshollow_town/ and edit the copy.
+2. IP: everything is original. No Tsuki's Odyssey, Luma Island or film characters or look-alikes (same
+   species + same signature prop + same colours counts as a look-alike). No ripped, traced or extracted
+   assets. No real brands. References are studied for PRINCIPLES only (see CAST_EXPANSION_PLAN.md s.4).
+3. Voices: designed in ElevenLabs by the user, or cloned only from voices the user made. Never clone a
+   real person or a celebrity.
+4. Session rules (CLAUDE.md): every PowerShell block starts with
+     Set-Location "E:\Animationvideo"
+     $env:REMOTION_TMP = "E:/remotion-tmp"; $env:TEMP = $env:REMOTION_TMP; $env:TMP = $env:REMOTION_TMP
+   TypeScript 5.6.3. Render --concurrency=1. Never edit bridge/. Previews at 540x960; for fix passes
+   render only the changed frame ranges. Chrome runs on the RTX 3050 Ti; close Steam while rendering.
+5. Blender: E:\Blender\blender-5.3.0-windows-x64\blender.exe -b --factory-startup --python-exit-code 1 -P <script> -- <names>
+
+
+STEP 0 - READ FIRST (both models, no output)
+CLAUDE.md, STATUS.md, out/mosshollow/LOG.md (latest 15 entries), out/mosshollow/cast/CAST.md and
+MODEL_SPECS.md, out/mosshollow/CAST_EXPANSION_PLAN.md, blender/mosshollow_chars.py, mosshollow_rig.py,
+mosshollow_bake.py, mosshollow_export.py, src/videos/mosshollow/{mats,rig,world}.ts and faces/expressions.json.
+The approved four-character pipeline (Willow, Bramble, Pip, Tansy) is the TEMPLATE for every new character.
+
+
+BUDGETS AND STANDARDS (every character)
+Tier      Tris       Rig                                    Face
+HERO      18-25k     full body rig, 25-32 bones             27 shapes + 10 visemes (AA EE IH OH OU FV MBP L TH CH)
+SUPPORT   10-16k     body rig, 18-24 bones                  blink + 6 expressions + 5 visemes (AA EE OH MBP FV)
+CROWD     3-6k       simple rig, 8-12 bones, walk/idle only blink only, no visemes
+- GLB under 15 MB (CROWD under 2 MB). Textures power-of-two, max 2048 (CROWD max 512).
+- Toon shader + inverted-hull ink outline + mask map (R=AO, G=edge wear, B=ramp ID), smoothstep bands.
+- Silhouette test: readable as a solid black shape at 540x960. Turnaround: front, 3/4, side, back.
+- tex_check (out/mosshollow/tools/tex_check.mjs) must report 0 issues.
+- Whole shot under 600k tris; crowds use GPU instancing.
+
+
+VOICE MAP (narrator stays voice B)
+Voice  Character               Species / role                          Tier      Status
+B      Narrator                -                                       -         locked (local clone in progress)
+A      Nana Clover             badger, baker                           SUPPORT   NEW model
+C      Ottilie Hush            great grey owl, librarian/star-keeper   SUPPORT   NEW model
+D      Elder Bramble           hedgehog, lantern keeper                HERO      exists
+E      Tansy                   bunny, post-boat courier                HERO      exists
+F      Willow                  otter, hero                             HERO      exists (needs voice F designed)
+-      Pip                     moth, silent (chimes only)              HERO      exists
+G      Barnaby                 beaver, boat-builder                    SUPPORT   NEW
+H      Professor Heron         heron, weather watcher                  SUPPORT   NEW
+I      Ivy                     duckling, little kid                    SUPPORT   NEW
+J      Juniper                 mole, tunnel digger                     SUPPORT   NEW
+K      Kip                     kingfisher, courier                     SUPPORT   NEW
+L      Lottie Lilypad          frog, tea-house singer                  SUPPORT   NEW
+M      Old Mossback            pond turtle, elder                      SUPPORT   NEW
+N      Nettle                  fox, tinker/inventor                    SUPPORT   NEW
+O      Odo                     raccoon, market trader                  SUPPORT   NEW
+P      Posy                    harvest mouse, florist                  SUPPORT   NEW
+Q      Quill                   porcupine, postmaster                   SUPPORT   NEW
+R      Rook                    crow, lantern-tower keeper              SUPPORT   NEW
+S      Sorrel                  red squirrel, hyper kid                 SUPPORT   NEW
+T      Thistle                 toad, grumpy fisherman                  SUPPORT   NEW
+U      Umber                   bat, night watch                        SUPPORT   NEW
+V      Vesper                  fire salamander, glassblower            SUPPORT   NEW
+W      Wick                    newt, candle-maker apprentice           SUPPORT   NEW
+X      Xyla                    dragonfly, racer                        SUPPORT   NEW
+Y      Yarrow                  deer, herbalist/healer                  SUPPORT   NEW
+Z      Mayor Zinnia            goose, mayor                            SUPPORT   NEW
+Voice Design prompts for F-Z are in CAST_EXPANSION_PLAN.md s.1.
+
+
+CHARACTER BUILD CARDS (silhouette / accent colour / job prop / height in village units, Willow = 1.0)
+Batch 1 (homes and core jobs; voices A and C already exist)
+- Nana Clover   wide low round body, flour-dusted apron | accent: rose pink | rolling pin + bread peel | 0.95
+- Ottilie Hush  tall egg shape, big facial disc, half-moon specs | accent: midnight blue | star chart scroll | 1.2
+- Barnaby       pear shape, big flat tail, tool belt | accent: mustard | adze + plank | 1.1
+- Rook          lean, sharp beak, patched waistcoat | accent: brass | wick pole + small ladder | 1.0
+Batch 2 (water and lantern life)
+- Lottie        wide mouth, round eyes, sequin shawl | accent: lily green-pink | teacup microphone | 0.8
+- Old Mossback  huge domed shell with moss garden on top | accent: lichen gold | walking stick | 1.4 wide
+- Thistle       squat, warty, rain hat | accent: oilskin yellow | fishing rod + bucket | 0.75
+- Vesper        long body, spotted, leather apron | accent: ember orange | glass pipe + tongs | 1.05
+Batch 3 (kids and small movement)
+- Ivy           tiny fluffy round, oversized boots | accent: sky blue | paper boat | 0.45
+- Sorrel        bushy tail bigger than body, bandana | accent: leaf red | acorn satchel | 0.6
+- Posy          tiny, huge ears, petal skirt | accent: lavender | flower basket | 0.4
+- Kip           compact, long beak, courier cap | accent: electric teal | mail pouch | 0.55
+Batch 4 (market and post comedy)
+- Nettle        slim, goggles on head, big ears | accent: copper | wrench + gadget | 1.0
+- Odo           round, mask markings, coat with many pockets | accent: plum | cart of trinkets | 0.95
+- Quill         stiff upright, quills combed flat, tiny tie | accent: post red | stamp + ledger | 0.9
+- Prof. Heron   very tall, thin legs, long coat | accent: slate grey | barometer + umbrella | 2.2
+Batch 5 (night and specialists)
+- Juniper       low, huge digging paws, miner lamp (unlit by day) | accent: clay | shovel | 0.7
+- Umber         hanging pose option, wing cloak | accent: dusk violet | small bell | 0.6
+- Wick          slim, nervous posture, wax-stained smock | accent: candle cream | candle tray | 0.65
+- Xyla          long tail, four wings, racing scarf | accent: neon lime | race number | 0.5 (flies)
+- Yarrow        tall graceful, flower crown in antlers | accent: sage | herb basket + mortar | 1.6
+- Mayor Zinnia  big chest, long neck, sash and chain | accent: gold | gavel + scroll | 1.5
+Shape language: round = kind (Clover, Mossback), tall/angular = fussy (Heron, Quill), small triangles =
+mischief (Nettle, Odo). Accent colours must not repeat Willow teal, Tansy saffron or Bramble green-knit.
+Body colours stay earthy and natural.
+
+
+PHASE 1 - PREP
+1.1 [SOL-MED] Create the folders in HARD RULE 1, out/mosshollow_town/LOG.md, and register a placeholder
+    composition MossHollowTownTest (540x960, 30 fps, 300 f) in src/Root.tsx.
+1.2 [SOL-MED] Write out/mosshollow_town/REFERENCE_NOTES.md: 5-10 principle bullets per reference
+    (CAST_EXPANSION_PLAN.md s.4). Principles only; no images saved from games or films.
+1.3 [SOL-MED] Write out/mosshollow_town/voices.json: character, voice letter, ElevenLabs voice name
+    (empty until the user designs it), settings, 2 preview lines. Use the F-Z prompts from the plan.
+1.4 [SOL-MED] Copy mats.ts, post.ts, rig.ts, faceLib.ts and expressions.json into src/videos/mosshollow_town/.
+1.5 [ASTRA-HIGH] Refactor the character pipeline into a reusable generator:
+    blender/mosshollow_town_charkit.py. Inputs: a JSON card (proportions, species parts such as ears,
+    beak, shell, wings, tail; tier; accent; prop). Outputs: mesh, tier rig, face shapes and visemes for
+    the tier, mask-map bake, GLB export. Prove it by regenerating Tansy from a card and diffing her
+    against the approved GLB (same bone names, at most 5% tris difference, same visemes).
+1.6 [ASTRA-HIGH] A CROWD variant of the generator: 3-6k tris, 8-12 bones, shared 512 atlas, and an
+    instanced loader in src/videos/mosshollow_town/crowd.ts (walk/idle clips, per-instance tint, LOD).
+GATE 1 - user approves REFERENCE_NOTES.md, the regenerated Tansy diff and one crowd test still.
+
+
+PHASE 2 - CAST (repeat per batch, Batch 1 first)
+2.1 [SOL-MED] Design sheet per character in out/mosshollow_town/cast/<name>/: card JSON, silhouette
+    sketch (a black-shape render from a blockout), colour swatch, prop list, personality line, voice letter.
+2.2 [ASTRA-HIGH] Model + rig + face for each character from its card via charkit; prop sockets for the job prop.
+2.3 [SOL-MED] Bake, tex_check (0 issues), turnaround renders (front, 3/4, side, back) and a line-up
+    sheet of the batch next to Willow for scale.
+GATE 2 - user approves the batch turnarounds. No animation before approval.
+2.4 [ASTRA-HIGH] Retarget the Pebble/MossHollow motion library: idle, walk, talk, wave, job action
+    (knead, read, saw, light, sing...). Check the visemes with the character's voice preview line.
+2.5 [SOL-MED] Motion test sheet + a 540x960 test clip per batch (each character idles, walks, says
+    their preview line). Log it.
+GATE 3 - user approves the batch motion test, then the next batch starts.
+Order: Batch 1 -> 2 -> 3 -> 4 -> 5. Existing cast: [SOL-MED] wire voices D, E, F to Bramble, Tansy and
+Willow, and check visemes (no remodel).
+
+
+PHASE 3 - WORLD: Mosshollow grows into a small town
+Districts (each one built around its residents' habitat):
+- Log Row         homes in fallen logs (existing core). Willow, Bramble, Nana Clover's bakery stump.
+- Lily Market     stalls on giant lily pads, linked by plank bridges. Odo, Posy, Lottie's tea-house.
+- Reed Docks      jetties, boat sheds, the post-boat landing. Barnaby, Tansy, Thistle, Kip's post perch.
+- Root Tunnels    round doors in the bank, lantern-lit tunnels. Juniper, Wick's candle shop.
+- Star Loft       observatory and library in the Lantern Tower's upper floors. Ottilie, Rook, Umber.
+- Glass Hollow    glassblower's kiln in a hollow stump, lantern workshop. Vesper, Nettle's tinker shed.
+- Town Green      mossy square, notice board, bandstand, Mayor Zinnia's hall. Yarrow's herb garden.
+- Old Pond        Mossback's island, Professor Heron's weather post, Xyla's race course.
+3.1 [ASTRA-HIGH] Town layout script: blender/mosshollow_town_layout.py plus world.ts in
+    mosshollow_town/. Terrain, water, paths between districts, landmark sightlines (every district can
+    see the Lantern Tower), scale per species (doors sized to residents). Budget: any camera view under
+    600k tris with crowds instanced; whole-town wide shot through LOD/impostors.
+3.2 [SOL-MED] Props kit per district from existing kits (mosshollow_props.py, _food.py), all procedural
+    textures: stalls, crates, notice boards, flower pots, laundry lines, boats, signs (no real brands).
+3.3 [SOL-MED] Lived-in dressing pass: worn paths, patched roofs, stacked firewood, clutter by doors.
+3.4 [ASTRA-HIGH] Daily-schedule system (schedule.ts): each villager has 3-4 timed actions (open shop,
+    deliver, fish, light lamps, sing), plus spline paths, so any time-of-day shot fills itself.
+    Windows switch on in a rhythm at dusk; the Lantern Tower stays the visual heart.
+3.5 [SOL-MED] Ambient life: chimney smoke, swaying laundry, fish jumps, frog chorus, falling leaves,
+    firefly swarms, bobbing boats, birds crossing (particles + vertex sway; no new rigs).
+3.6 [SOL-MED] Sound beds per district (market chatter, water lap, oven crackle, tunnel drip,
+    bandstand), plus a day/night mix. Local synthesis or free sources; log the sources.
+3.7 [SOL-MED] Look-dev stills: each district at golden hour, dusk and night (540x960) plus a
+    contact sheet. Luma target for characters at night: 45-60 (moon/sky fill, never props only).
+GATE 4 - user approves the district stills.
+3.8 [ASTRA-HIGH] Performance + determinism pass: G1 (two renders bit-identical), G5 clip at most 1%
+    (light-source exceptions logged), per-shot tris report, a 10 s fly-through test at 540x960.
+GATE 5 - user approves the fly-through. Then an Episode 2 script can use the town and the dialogue voices.
+
+
+DONE MEANS
+- All 22 new characters approved at GATE 2 and GATE 3, voices hooked up, tex_check clean.
+- Eight districts built, scheduled, dressed and lit; fly-through approved.
+- LOG.md and STATUS.md updated; nothing in the finished short changed.

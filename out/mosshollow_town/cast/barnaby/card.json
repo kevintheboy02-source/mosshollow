@@ -1,0 +1,43 @@
+{
+  "slug": "barnaby",
+  "name": "Barnaby",
+  "species": "Beaver",
+  "role": "Boat-builder",
+  "district": "Reed Docks",
+  "tier": "SUPPORT",
+  "heightRelativeToWillow": 1.1,
+  "silhouette": "Bottom-heavy pear with a high forehead, round nubs for ears and a broad low paddle tail that clears the rump in three-quarter view.",
+  "personality": "He talks to new boats while fitting their planks so he’ll know what name suits them.",
+  "voiceLetter": "G",
+  "proportions": {
+    "bodyWidthToHeight": 0.61,
+    "headWidthToHeight": 0.48,
+    "headHeightToHeight": 0.37,
+    "legHeightToHeight": 0.18
+  },
+  "speciesParts": {
+    "ears": "High, rounded ear nubs",
+    "muzzle": "Wide split-lobe muzzle with two short visible incisors",
+    "tail": "Wide flattened paddle with softened tip",
+    "paws": "Broad working paws with square knuckles"
+  },
+  "wardrobe": "Low mustard tool belt with a slightly overfilled hip pouch.",
+  "accent": "#9C771D",
+  "palette": {
+    "Walnut coat": "#805540",
+    "Soft clay muzzle": "#C89772",
+    "Paddle tail": "#514044",
+    "Mustard belt": "#9C771D",
+    "Steel adze": "#63696B"
+  },
+  "props": [
+    {
+      "name": "Adze",
+      "description": "Short wooden handle and low offset head. Hand-held in the silhouette."
+    },
+    {
+      "name": "Fitting plank",
+      "description": "Dockside set prop with bevelled ends and two unpainted witness marks."
+    }
+  ]
+}

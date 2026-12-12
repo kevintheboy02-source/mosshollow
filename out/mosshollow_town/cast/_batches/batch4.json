@@ -1,0 +1,50 @@
+{
+ "batch": "batch4",
+ "px": [
+  1452,
+  760
+ ],
+ "orthoWidth": 8.783438682556152,
+ "members": [
+  {
+   "slug": "willow",
+   "title": "Willow",
+   "subtitle": "Otter · reference",
+   "u": 0.11276191618052478,
+   "height": 1.866,
+   "rel": 1.0
+  },
+  {
+   "slug": "nettle",
+   "title": "Nettle",
+   "subtitle": "Fox · tinker and inventor",
+   "u": 0.295800810398103,
+   "height": 1.866,
+   "rel": 1.0
+  },
+  {
+   "slug": "odo",
+   "title": "Odo",
+   "subtitle": "Raccoon · market trader",
+   "u": 0.4796625510051299,
+   "height": 1.773,
+   "rel": 0.95
+  },
+  {
+   "slug": "quill",
+   "title": "Quill",
+   "subtitle": "Porcupine · postmaster",
+   "u": 0.6459517920157896,
+   "height": 1.679,
+   "rel": 0.9
+  },
+  {
+   "slug": "heron",
+   "title": "Professor Heron",
+   "subtitle": "Heron · weather watcher",
+   "u": 0.849328135228238,
+   "height": 4.105,
+   "rel": 2.2
+  }
+ ]
+}

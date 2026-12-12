@@ -1,0 +1,50 @@
+{
+ "batch": "batch3",
+ "px": [
+  2182,
+  760
+ ],
+ "orthoWidth": 6.000900745391846,
+ "members": [
+  {
+   "slug": "willow",
+   "title": "Willow",
+   "subtitle": "Otter · reference",
+   "u": 0.16494852401718546,
+   "height": 1.866,
+   "rel": 1.0
+  },
+  {
+   "slug": "ivy",
+   "title": "Ivy",
+   "subtitle": "Duckling · little kid",
+   "u": 0.3715349064717034,
+   "height": 0.84,
+   "rel": 0.45
+  },
+  {
+   "slug": "sorrel",
+   "title": "Sorrel",
+   "subtitle": "Red squirrel · hyper kid",
+   "u": 0.5457405822308989,
+   "height": 1.119,
+   "rel": 0.6
+  },
+  {
+   "slug": "posy",
+   "title": "Posy",
+   "subtitle": "Harvest mouse · florist",
+   "u": 0.7244622089177255,
+   "height": 0.746,
+   "rel": 0.4
+  },
+  {
+   "slug": "kip",
+   "title": "Kip",
+   "subtitle": "Kingfisher · courier",
+   "u": 0.8853080091413444,
+   "height": 1.026,
+   "rel": 0.55
+  }
+ ]
+}

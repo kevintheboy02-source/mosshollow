@@ -1,0 +1,50 @@
+{
+ "batch": "batch1",
+ "px": [
+  2368,
+  760
+ ],
+ "orthoWidth": 8.425575256347656,
+ "members": [
+  {
+   "slug": "willow",
+   "title": "Willow",
+   "subtitle": "Otter · reference",
+   "u": 0.11748037616572354,
+   "height": 1.866,
+   "rel": 1.0
+  },
+  {
+   "slug": "nana_clover",
+   "title": "Nana Clover",
+   "subtitle": "Badger · baker",
+   "u": 0.30062793256053066,
+   "height": 1.773,
+   "rel": 0.95
+  },
+  {
+   "slug": "ottilie_hush",
+   "title": "Ottilie Hush",
+   "subtitle": "Great grey owl · librarian and star-keeper",
+   "u": 0.4780678159893042,
+   "height": 2.239,
+   "rel": 1.2
+  },
+  {
+   "slug": "barnaby",
+   "title": "Barnaby",
+   "subtitle": "Beaver · boat-builder",
+   "u": 0.6798021707993882,
+   "height": 2.052,
+   "rel": 1.1
+  },
+  {
+   "slug": "rook",
+   "title": "Rook",
+   "subtitle": "Crow · tower keeper",
+   "u": 0.8848819112048911,
+   "height": 1.866,
+   "rel": 1.0
+  }
+ ]
+}

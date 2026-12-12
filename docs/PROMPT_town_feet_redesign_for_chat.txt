@@ -1,0 +1,108 @@
+PROMPT: Art-direct the feet of a cartoon cast. You write the change list; a 3D artist builds it.
+(Paste this together with the foot sheet image and any full-body character images.)
+
+YOUR ROLE
+You are the art director for a cozy animated 3D short-video series about a small town of cartoon animals.
+The attached image is a "foot sheet": low-angle close-ups of the current feet of 22 characters, each labelled "Name · Species · foot type". Full-body images may also be attached.
+Study the images carefully, then WRITE A CHANGE LIST telling my 3D technical artist exactly how to modify each character's feet.
+- You do NOT draw or generate images. You only write instructions.
+- The artist has the 3D models and the code that builds the feet, and will implement your notes. So be precise, visual and measurable.
+
+THE GOAL
+Every foot must look special and unmistakably belong to its species and character. You should be able to guess who it is from the feet alone.
+Right now several feet look too similar, for example the same little white cone claws on many characters. Some are plain round stumps with too little detail.
+Keep what already works; fix what is generic.
+
+THE STYLE (do not break it)
+- Soft, chunky, rounded matte-clay / vinyl-toy cartoon: smooth surfaces, no fur, no scales texture, no realism, no shine.
+- Friendly, never scary. Claws are thick and rounded-tipped. Nothing thin, sharp or spiky.
+- Feet are slightly oversized and stable; they must read as a clear silhouette on a small phone screen.
+- Warm, earthy colours.
+
+HOW THE ARTIST BUILDS FEET (your notes must fit these limits)
+Each foot is assembled from simple smooth shapes:
+- Ovals/spheres (pads, toe tips, toe beads, warts, pebbles).
+- Capsules/tubes (toes, legs, knuckles).
+- Rounded cones and wedges (claws, nails, talons).
+- Lathed rounded cylinders (hooves, boots, pillar feet, ankle cuffs).
+- Thin curved membranes between toes (webbing).
+- Bands/rings around the ankle (socks, cuffs, feather trousers, wrinkle rings).
+
+Each foot can use up to 3 solid colours (for example skin/fur, claw/nail, pad/web). No painted textures, patterns or gradients.
+The sole must stay flat on the ground, with a clear ankle, so the character can walk. Nothing may stick through the leg or clothing.
+You may change, per character:
+- foot size
+- toe count and layout
+- toe length and thickness
+- how far the toes spread (splay angle)
+- toe curl
+- claw/nail shape, length, curve and colour
+- pads (size, shape, colour)
+- webbing (none / partial / full, edge shape)
+- ankle detail (socks, cuffs, feather tufts, wrinkle rings, anklets)
+- small extras (warts, moss tufts, a pebble, wax drips, dirt smudges)
+- stance (toes in / out, feet apart / together, tiptoe / flat)
+
+HOW TO WRITE EACH NOTE
+Go through all 22 characters in the order they appear on the sheet. For each one, use EXACTLY this format:
+
+### <Name> · <Species>
+Verdict: KEEP / SMALL TWEAK / REWORK
+What reads wrong now: <1-2 sentences about what you see in the image>
+Target look: <one vivid sentence: what the foot should feel like>
+Changes:
+- Size: <e.g. "1.3x larger, longer than wide">
+- Toes: <count, layout (e.g. 3 forward + 1 back), length vs foot length, thickness, splay in degrees, curl>
+- Claws/nails: <shape (hooked / blunt spade / flat nail / round tip / none), length vs toe, curve, colour as a HEX code>
+- Pads/sole: <shape, size, colour HEX, or "none">
+- Webbing: <none / partial (up to x% of toe length) / full, edge shape (straight / scalloped), colour HEX>
+- Ankle: <sock line / cuff / feather trousers / wrinkle rings / none, with colour HEX>
+- Extras: <warts, moss, wax drips, etc., or "none">
+- Stance: <toes in/out by degrees, feet apart/together, flat/tiptoe>
+Must not look like: <which other character's foot it must be clearly different from, and how>
+Priority: 1 (most noticeable) to 3 (nice to have)
+
+Rules for your notes:
+- Use numbers wherever you can: sizes as multiples or fractions ("toe length = 0.6x foot length"), angles in degrees, colours as HEX picked from or harmonised with the character's own palette in the image.
+- Name concrete shapes, not vague words: write "blunt rectangular spade nails", not "cool claws".
+- Base species traits on the real animal, simplified. For example:
+  - owls have two toes forward and two back
+  - beavers have large webbed hind feet
+  - kingfishers have fused front toes
+  - moles have huge spade-like digging hands
+  - bats have hooked toes for hanging
+  - geese have fully webbed feet
+  - deer have cloven hooves
+- Use the job/personality hints in the character list below.
+- If a foot is already good, say KEEP and list nothing or only tiny tweaks. Do not change for the sake of change.
+
+CHARACTER LIST (to help you; colours are approximate, so trust the images)
+Heights are relative to the hero, Willow the otter = 1.0.
+- Yarrow · Deer · gentle herbalist, tall and graceful (1.6), fawn-tan
+- Ottilie Hush · Great grey owl · quiet librarian/star-keeper, tall egg shape (1.2), warm tan + cream
+- Rook · Crow · brisk, kind lantern-tower keeper (1.0), slate-indigo
+- Kip · Kingfisher · speedy courier kid (0.55), electric blue + orange
+- Prof. Heron · Heron · fussy weather-watcher, very tall and thin (2.2), slate grey, yellow legs
+- Mayor Zinnia · Goose · pompous, warm mayor (1.5), grey-cream, orange feet
+- Barnaby · Beaver · cheerful boat-builder, pear-shaped (1.1), chestnut brown
+- Ivy · Duckling · tiny curious kid (0.45), butter yellow, wears blue rain boots
+- Lottie Lilypad · Frog · tea-house singer (0.8), leaf green
+- Thistle · Toad · grumpy fisherman, squat (0.75), earthy brown
+- Vesper · Fire salamander · glassblower (1.05), plum purple with gold spots
+- Wick · Newt · nervous candle-maker apprentice (0.65), salmon pink
+- Juniper · Mole · tunnel digger, low and wide (0.7), grey-mauve
+- Nana Clover · Badger · warm baker, wide and round (0.95), warm brown
+- Quill · Porcupine · stiff, proper postmaster (0.9), taupe
+- Sorrel · Red squirrel · hyper kid, giant tail (0.6), bright orange
+- Posy · Harvest mouse · tiny florist (0.4), golden tan
+- Nettle · Fox · clever tinker/inventor, slim (1.0), russet orange
+- Odo · Raccoon · market trader (0.95), grey-lavender
+- Old Mossback · Pond turtle · ancient elder, huge shell (1.4 wide), olive khaki
+- Umber · Bat · night watch, wing cloak (0.6), mauve-brown
+- Xyla · Dragonfly · racer, flies (0.5), purple with lime accents
+
+AFTER THE 22 NOTES, ADD:
+1. "Distinctness check": a short table of all 22 with columns Name | toe count + layout | claw/nail shape | accent colour HEX.
+   Confirm that no two characters share the same claw shape AND accent colour.
+2. "Top 5 fixes": the five characters whose feet need the most work, in order.
+3. Any question you need me to answer before the artist starts.

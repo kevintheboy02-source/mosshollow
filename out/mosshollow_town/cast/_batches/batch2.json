@@ -1,0 +1,50 @@
+{
+ "batch": "batch2",
+ "px": [
+  3084,
+  760
+ ],
+ "orthoWidth": 9.168689727783203,
+ "members": [
+  {
+   "slug": "willow",
+   "title": "Willow",
+   "subtitle": "Otter · reference",
+   "u": 0.10795867576555523,
+   "height": 1.866,
+   "rel": 1.0
+  },
+  {
+   "slug": "lottie",
+   "title": "Lottie Lilypad",
+   "subtitle": "Frog · tea-house singer",
+   "u": 0.28682144748716154,
+   "height": 1.493,
+   "rel": 0.8
+  },
+  {
+   "slug": "mossback",
+   "title": "Old Mossback",
+   "subtitle": "Pond turtle · elder",
+   "u": 0.4584514620918013,
+   "height": 1.586,
+   "rel": 0.85
+  },
+  {
+   "slug": "thistle",
+   "title": "Thistle",
+   "subtitle": "Toad · grumpy fisherman",
+   "u": 0.642027096386254,
+   "height": 1.399,
+   "rel": 0.75
+  },
+  {
+   "slug": "vesper",
+   "title": "Vesper",
+   "subtitle": "Fire salamander · glassblower",
+   "u": 0.862438406016059,
+   "height": 1.959,
+   "rel": 1.05
+  }
+ ]
+}

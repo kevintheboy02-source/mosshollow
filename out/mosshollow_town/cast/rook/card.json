@@ -1,0 +1,43 @@
+{
+  "slug": "rook",
+  "name": "Rook",
+  "species": "Crow",
+  "role": "Lantern-tower keeper",
+  "district": "Star Loft",
+  "tier": "SUPPORT",
+  "heightRelativeToWillow": 1,
+  "silhouette": "Lean forward wedge with a strong beak, tapered tail feathers, skinny legs and a wick pole held away from the torso.",
+  "personality": "She counts every step aloud and leaves a lamp burning when someone is late.",
+  "voiceLetter": "R",
+  "proportions": {
+    "bodyWidthToHeight": 0.38,
+    "headWidthToHeight": 0.31,
+    "headHeightToHeight": 0.28,
+    "legHeightToHeight": 0.27
+  },
+  "speciesParts": {
+    "beak": "Long angular ridge with a downward point",
+    "wings": "Slender folded wings with a squared wrist",
+    "tail": "Three narrow overlapping wedge feathers",
+    "legs": "Long exposed shins and splayed feet"
+  },
+  "wardrobe": "Patched cinder-colored waistcoat with muted brass buttons.",
+  "accent": "#B39562",
+  "palette": {
+    "Cinder feather": "#38343B",
+    "Warm mantle": "#51454A",
+    "Graphite beak": "#25272B",
+    "Muted brass": "#B39562",
+    "Patch linen": "#856D61"
+  },
+  "props": [
+    {
+      "name": "Wick pole",
+      "description": "Long dark shaft with a small hooked tip. Hand-held in the silhouette."
+    },
+    {
+      "name": "Small ladder",
+      "description": "Tower set prop with six rungs and slightly flared feet."
+    }
+  ]
+}
